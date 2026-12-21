@@ -98,18 +98,19 @@ export const values = [
   { icon: 'chart', title: 'Measurable Outcomes', text: 'Every engagement tied to business results.' },
 ]
 
+// Offices, headings and addresses exactly as shown on megansoft.com/contact (checked 2026-12-21).
 export const offices = [
-  { city: 'Michigan', label: 'Head Office · USA', tz: 'America/Detroit', hq: true,
+  { key: 'mi', city: 'Michigan (H.O)', label: 'United States', tz: 'America/Detroit', hq: true,
     address: '17177 N. Laurel Park Drive, STE 337, Livonia, Michigan 48152',
     phone: '+1 (248) 230 9655', phoneHref: 'tel:+12482309655' },
-  { city: 'Hyderabad – Begumpet', label: 'India', tz: 'Asia/Kolkata',
+  { key: 'hy1', city: 'Hyderabad', label: 'India', tz: 'Asia/Kolkata',
     address: '1-81617/3, Flat No 302, R&V Vimala Nilayam, 3rd Floor, Prakash Nagar, Begumpet, Hyderabad – 16',
     phone: '+91 988858 76768', phoneHref: 'tel:+9198885876768' },
-  { city: 'Hyderabad – Gachibowli', label: 'India', tz: 'Asia/Kolkata',
-    address: 'Elemental #337, 4th Floor, Gachibowli, Financial District, Hyderabad, India 500032',
+  { key: 'hy2', city: 'Hyderabad', label: 'India', tz: 'Asia/Kolkata',
+    address: 'Elemental #337, 4rth Floor, Gachibowli, Financial District, Hyderabad, India 500032',
     phone: '(+91) 949124449', phoneHref: 'tel:+91949124449' },
-  { city: 'Chennai', label: 'India', tz: 'Asia/Kolkata',
-    address: 'Alpha Block, 4th Floor, Alpha City IT Park Building Campus, Door No 25, Old Mahabalipuram Road, Navalur, Chengalpattu District, Chennai – 6000130',
+  { key: 'ch', city: 'Chennai', label: 'India', tz: 'Asia/Kolkata',
+    address: 'Alpha Block, 4rth Floor, Alpha City IT Park Building Campus, Door No 25, Old Mahabalipuram Road, Navalur, Chengalapattu District, Chennai – 6000130.',
     phone: '+91 73056 14132', phoneHref: 'tel:+917305614132' },
 ]
 

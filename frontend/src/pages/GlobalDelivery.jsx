@@ -1,11 +1,14 @@
 import { useState } from 'react'
 import { Reveal } from '../components/motion'
+import map from '../data/worldMap'
 
+// Pin positions are real coordinates projected onto the map (see data/worldMap.js).
+const { mi, hy, ch, du } = map.pins
 const sites = [
-  { k: 'mi', name: 'Michigan, USA', note: 'Headquarters · Since 2005', pill: 'HQ', x: 205, y: 150, lx: 222, ly: 145 },
-  { k: 'hy', name: 'Hyderabad, India', note: 'Two delivery centers · Since 2014', pill: 'Delivery', x: 556, y: 200, lx: 572, ly: 196 },
-  { k: 'ch', name: 'Chennai, India', note: 'Development center · 2024', pill: 'Delivery', x: 566, y: 232, lx: 582, ly: 250 },
-  { k: 'du', name: 'Dubai, UAE', note: 'Development center · 2024', pill: 'Delivery', x: 494, y: 196, lx: 440, ly: 222 },
+  { k: 'mi', name: 'Michigan, USA', note: 'Headquarters · Since 2005', pill: 'HQ', x: mi[0], y: mi[1], lx: mi[0] + 14, ly: mi[1] - 8 },
+  { k: 'hy', name: 'Hyderabad, India', note: 'Two delivery centers · Since 2014', pill: 'Delivery', x: hy[0], y: hy[1], lx: hy[0] + 14, ly: hy[1] - 2 },
+  { k: 'ch', name: 'Chennai, India', note: 'Development center · 2024', pill: 'Delivery', x: ch[0], y: ch[1], lx: ch[0] + 14, ly: ch[1] + 14 },
+  { k: 'du', name: 'Dubai, UAE', note: 'Development center · 2024', pill: 'Delivery', x: du[0], y: du[1], lx: du[0] - 12, ly: du[1] - 10, anchor: 'end' },
 ]
 
 // Shared by Home and About: offices list + stylised world map.
@@ -28,26 +31,22 @@ export default function GlobalDelivery() {
           </div>
         </Reveal>
         <Reveal className="map-card" delay={150}>
-          <svg viewBox="0 0 800 550" role="img" aria-label="Map of Megan Soft offices">
-            <defs>
-              <pattern id="gd-dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="rgba(140,180,240,.42)" /></pattern>
-            </defs>
-            <g fill="url(#gd-dots)">
-              <path d="M70 110 Q140 60 250 80 Q300 120 270 170 Q230 210 240 250 Q200 270 170 230 Q120 200 90 170 Z" />
-              <path d="M230 280 Q280 270 300 320 Q290 400 250 440 Q230 380 220 330 Z" />
-              <path d="M370 90 Q430 70 470 95 Q460 140 420 150 Q380 140 370 120 Z" />
-              <path d="M390 170 Q460 160 480 210 Q470 300 430 350 Q400 300 385 240 Z" />
-              <path d="M470 80 Q600 50 720 100 Q730 170 650 210 Q600 230 560 210 Q520 180 480 150 Z" />
-              <path d="M650 320 Q710 310 730 350 Q700 390 650 370 Z" />
-            </g>
+          <svg viewBox={`0 0 ${map.W} ${map.H}`} role="img" aria-label="Map of Megan Soft offices in the USA, the UAE and India">
+            <path className="land" d={map.base} />
+            <path className="land-hi" d={map.hi} />
+            <path className="country" d={map.india} />
+            <path className="country" d={map.uae} />
+            <text className="country-name" x={mi[0] - 88} y={mi[1] + 44}>UNITED STATES</text>
+            <text className="country-name" x={du[0] - 12} y={du[1] + 18} textAnchor="end">UAE</text>
+            <text className="country-name big" x={hy[0] - 20} y={ch[1] + 30} textAnchor="end">INDIA</text>
             {sites.slice(1).map((s, k) => (
-              <path key={s.k} className="arc" d={`M205 150 Q${(205 + s.x) / 2} ${20 + k * 15} ${s.x} ${s.y}`} style={{ animationDelay: `${-k}s` }} />
+              <path key={s.k} className="arc" d={`M${mi[0]} ${mi[1]} Q${(mi[0] + s.x) / 2} ${-40 + k * 30} ${s.x} ${s.y}`} style={{ animationDelay: `${-k}s` }} />
             ))}
             {sites.map((s) => (
               <g key={s.k} className={`pin ${on === s.k ? 'on' : ''}`}>
-                <circle className="halo" cx={s.x} cy={s.y} r="8" />
-                <circle className="core" cx={s.x} cy={s.y} r={on === s.k ? 8 : 6} />
-                <text x={s.lx} y={s.ly}>{s.name.split(',')[0]}</text>
+                <circle className="halo" cx={s.x} cy={s.y} r="7" />
+                <circle className="core" cx={s.x} cy={s.y} r={on === s.k ? 6.5 : 5} />
+                <text x={s.lx} y={s.ly} textAnchor={s.anchor || 'start'}>{s.name.split(',')[0]}</text>
               </g>
             ))}
           </svg>

@@ -189,7 +189,7 @@ export default function Contact() {
             <p>Local time and office hours update live, so you know who’s at their desk right now.</p>
           </Reveal>
           <div className="office-cards">
-            {offices.map((o, k) => <OfficeCard key={o.city} o={o} delay={k * 100} />)}
+            {offices.map((o, k) => <OfficeCard key={o.key} o={o} delay={k * 100} />)}
           </div>
         </div>
       </section>
