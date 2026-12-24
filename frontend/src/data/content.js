@@ -10,18 +10,10 @@ export const company = {
 
 export const nav = [
   { label: 'About', to: '/about' },
-  {
-    label: 'Capabilities', to: '/#capabilities',
-    children: [
-      { label: 'Product Engineering', to: '/#capabilities' },
-      { label: 'Cloud Capabilities', to: '/#capabilities' },
-      { label: 'Data Engineering', to: '/#capabilities' },
-      { label: 'Enterprise Integration', to: '/#capabilities' },
-    ],
-  },
-  { label: 'Clientele', to: '/#industries' },
-  { label: 'ITSAC – Texas', to: '/#industries' },
-  { label: 'Government', to: '/#industries' },
+  { label: 'Capabilities', to: '/#capabilities', mega: true },
+  { label: 'Industries', to: '/#industries' },
+  { label: 'ITSAC – Texas', to: '/#government' },
+  { label: 'Government', to: '/#government' },
   { label: 'Careers', to: '/#talent' },
 ]
 
@@ -56,17 +48,55 @@ export const stats = [
   { value: 25, suffix: '+', label: 'In-house projects' },
 ]
 
+// "/#capabilities:<key>" opens that item in the explorer. Service names come from the
+// Product Engineering, Cloud, Government and ITSAC pages on megansoft.com (checked 2026-12-24).
+// DRAFT: Data Engineering has no page there yet, so its tags need the client's confirmation.
 export const capabilities = [
-  { icon: 'code', title: 'Product Engineering', text: 'End-to-end product design, development and modernization that helps you ship faster and scale reliably.' },
-  { icon: 'cloud', title: 'Cloud Operations', text: 'Cloud-first architecture, migration and managed operations that reduce cost and complexity.' },
-  { icon: 'data', title: 'Data Engineering', text: 'Modern data platforms and pipelines that turn information into confident decisions.' },
-  { icon: 'link', title: 'Enterprise Integration', text: 'Connected core systems so data and processes flow cleanly across the enterprise.' },
-  { icon: 'gov', title: 'Government Solutions', text: 'A preferred technology partner for State Government programs and public-sector agencies.' },
-  { icon: 'people', title: 'ITSAC – Texas', text: 'IT staffing augmentation contracts that place vetted technology talent quickly.' },
+  { key: 'product', icon: 'code', title: 'Product Engineering', short: 'Design, build and modernize products',
+    lead: 'From first idea to a product customers rely on.',
+    text: 'End-to-end design, development, testing and evolution of digital products, with clean architecture, performance and security built in from day one.',
+    tags: ['New Product Development', 'Product Modernization', 'MVP Development', 'UI/UX Engineering', 'Quality Engineering', 'DevOps', 'Mobile First'] },
+  { key: 'cloud', icon: 'cloud', title: 'Cloud Capabilities', short: 'Migrate, automate and optimize',
+    lead: 'Move to the cloud once, and move there well.',
+    text: 'Strategy, migration and day-to-day operations on modern cloud platforms, with governance, security and cost control designed in.',
+    tags: ['Cloud Strategy', 'Cloud Migration', 'Cloud-Native Development', 'Infrastructure as Code', 'Security & Compliance', 'FinOps', 'Disaster Recovery', 'Multi-Cloud & Hybrid'] },
+  { key: 'data', icon: 'data', title: 'Data Engineering', short: 'Turn raw data into decisions',
+    lead: 'Data your leaders can actually decide with.',
+    text: 'Modern data platforms and pipelines that bring scattered information together and turn it into confident decisions.',
+    tags: ['Data Platforms', 'Data Pipelines', 'Data Analytics'] },
+  { key: 'integration', icon: 'link', title: 'Enterprise Integration', short: 'Connect core systems cleanly',
+    lead: 'Every system speaking the same language.',
+    text: 'Reusable APIs and interoperable systems, so data and processes flow cleanly across the whole enterprise.',
+    tags: ['API-Led Connectivity', 'Interoperability', 'Enterprise Applications', 'System Integration'] },
+  { key: 'government', icon: 'gov', title: 'Government Solutions', short: 'Modern IT for public missions',
+    lead: 'Technology that public missions can depend on.',
+    text: 'Secure, scalable IT solutions and pre-screened professionals that help agencies replace aging systems and close skills gaps.',
+    tags: ['Legacy Modernization', 'Cloud Computing', 'Data Analytics', 'IT Infrastructure', 'Turnkey Project Teams'] },
+  { key: 'itsac', icon: 'people', title: 'ITSAC – Texas', short: 'State contract DIR-CPO-5639',
+    lead: 'A ready-made route to IT talent for Texas.',
+    text: 'IT staff augmentation for eligible Texas public bodies through the Department of Information Resources, at set not-to-exceed labor rates.',
+    tags: ['State Agencies', 'Cities & Counties', 'School Districts', 'Higher Education', 'Public Hospitals'] },
 ]
 
-// Sectors named on megansoft.com. Client to add the rest of their "10+ industries".
-export const industries = ['Automotive OEM', 'State Government', 'Public Sector Agencies', 'Technology Providers', 'Global Enterprises']
+// What clients gain. Figures come from the Government page on megansoft.com.
+export const gains = [
+  { big: '1', unit: 'partner', title: 'One accountable team', text: 'Engineering, cloud, data, integration and talent under one roof, with no gaps between vendors.' },
+  { big: '48–72', unit: 'hours', title: 'Teams that start fast', text: 'For urgent projects, turnkey teams can be deployed within days, already aligned on domain and compliance.' },
+  { big: '2', unit: 'continents', title: 'Work that follows the sun', text: 'Delivery centers in the USA and India give cost balance and coverage across time zones.' },
+]
+
+// Industries and client names as published on megansoft.com/clientile (checked 2026-12-24).
+export const industries = [
+  { key: 'auto', icon: 'car', title: 'Automotive', head: 'Connected vehicles, connected factories', text: 'Software for automotive, manufacturing, logistics and IoT, built for the scale global OEMs work at.', clients: ['Ford', 'Hyundai', 'Volkswagen', 'Mercedes-Benz', 'Stellantis'] },
+  { key: 'gov', icon: 'gov', title: 'Government', head: 'Mission-critical public systems', text: 'Modernization and staffing for agencies that need secure, dependable technology and proven people.', clients: ['Michigan', 'Texas', 'Iowa', 'Georgia', 'Idaho'] },
+  { key: 'fin', icon: 'card', title: 'FinTech', head: 'Secure platforms for financial services', text: 'Secure, scalable platforms shaped around strict regulatory and operational demands.', clients: ['Chase', 'Fifth Third Bank', 'TD Ameritrade'] },
+  { key: 'health', icon: 'health', title: 'Healthcare', head: 'Managed healthcare that runs smoothly', text: 'Systems for managed healthcare that streamline operations and protect sensitive information.', clients: ['Anthem', 'BlueCross BlueShield', 'Optum'] },
+  { key: 'tel', icon: 'signal', title: 'Telecom', head: 'Always-on platforms for telecom', text: 'Cloud, data and integration work that keeps high-volume digital operations moving.', clients: ['Verizon', 'T-Mobile', 'Cisco'] },
+  { key: 'retail', icon: 'cart', title: 'Retail & FMCG', head: 'Data-driven retail ecosystems', text: 'Connected, data-driven systems that improve customer experience and speed up decisions.', clients: ['Walmart'] },
+]
+
+// Listed under "Our Cloud Partners" on megansoft.com/cloud-capabilities.
+export const platforms = ['Google Cloud', 'AWS', 'Microsoft Azure', 'HashiCorp', 'Docker', 'Kubernetes', 'Terraform']
 
 export const talent = [
   { title: 'Contingent Staffing', tag: 'Flexible · On-demand', text: 'Skilled professionals for short-term or project-based needs — cost-efficient, agile and scalable, without long-term commitments.' },

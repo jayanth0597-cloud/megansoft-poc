@@ -3,18 +3,20 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import logo from '../assets/logo.png'
 import logoWhite from '../assets/logo-white.png'
 import Icon from './Icon'
-import { company, nav, offices } from '../data/content'
+import { capabilities, company, nav, offices } from '../data/content'
 
-// Link that understands "/#section": goes to the page, then scrolls to the section.
+// Link that understands "/#section" and "/#section:item": goes to the page, scrolls to the
+// section and, when an item is given, lets that section open it (see Explorer).
 export function SmartLink({ to, children, onClick, ...rest }) {
   const navigate = useNavigate()
-  const [path, section] = to.split('#')
+  const [path, hash] = to.split('#')
+  const [section, item] = (hash || '').split(':')
   if (!section) return <Link to={to} onClick={onClick} {...rest}>{children}</Link>
   return (
     <a href={`#${path || '/'}`} {...rest} onClick={(e) => {
       e.preventDefault()
       onClick?.()
-      navigate(path || '/', { state: { section } })
+      navigate(path || '/', { state: { section, item } })
     }}>{children}</a>
   )
 }
@@ -36,6 +38,8 @@ function ScrollManager() {
 function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [shut, setShut] = useState(false)
+  const closeMega = () => { setShut(true); document.activeElement?.blur() }
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40)
     on(); window.addEventListener('scroll', on)
@@ -57,13 +61,21 @@ function Header() {
           <Link to="/" className="logo" aria-label="Megan Soft home"><img src={logo} alt="Megan Soft — Expertise. Excellence." /></Link>
           <ul className="menu">
             {nav.map((item) => (
-              <li key={item.label}>
+              <li key={item.label} className={shut ? 'shut' : ''} onMouseLeave={() => setShut(false)} onFocus={() => setShut(false)}>
                 {item.to.includes('#')
-                  ? <SmartLink to={item.to}>{item.label}{item.children && <Icon name="down" size={14} className="caret" />}</SmartLink>
+                  ? <SmartLink to={item.to}>{item.label}{item.mega && <Icon name="down" size={14} className="caret" />}</SmartLink>
                   : <NavLink to={item.to}>{item.label}</NavLink>}
-                {item.children && (
-                  <div className="dropdown">
-                    {item.children.map((c) => <SmartLink key={c.label} to={c.to}>{c.label}</SmartLink>)}
+                {item.mega && (
+                  <div className="mega">
+                    <div className="mega-grid">
+                      {capabilities.map((c) => (
+                        <SmartLink key={c.key} to={`/#capabilities:${c.key}`} onClick={closeMega}>
+                          <span className="ic"><Icon name={c.icon} size={22} /></span>
+                          <span><b>{c.title}</b><small>{c.short}</small></span>
+                        </SmartLink>
+                      ))}
+                    </div>
+                    <Link to="/contact" className="mega-foot" onClick={closeMega}>Not sure where to start? <b>Talk to an expert <span className="arr">→</span></b></Link>
                   </div>
                 )}
               </li>
@@ -104,10 +116,10 @@ function Footer() {
           </div>
           <div>
             <h4>Capabilities</h4>
-            <SmartLink to="/#capabilities">Product Engineering</SmartLink>
-            <SmartLink to="/#capabilities">Cloud Capabilities</SmartLink>
-            <SmartLink to="/#industries">Government</SmartLink>
-            <SmartLink to="/#industries">ITSAC – Texas</SmartLink>
+            <SmartLink to="/#capabilities:product">Product Engineering</SmartLink>
+            <SmartLink to="/#capabilities:cloud">Cloud Capabilities</SmartLink>
+            <SmartLink to="/#government">Government</SmartLink>
+            <SmartLink to="/#government">ITSAC – Texas</SmartLink>
           </div>
           <div>
             <h4>Head Office</h4>

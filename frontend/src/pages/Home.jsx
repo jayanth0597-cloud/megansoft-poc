@@ -4,8 +4,11 @@ import BrandMark from '../components/BrandMark'
 import Icon from '../components/Icon'
 import { Reveal, Counter } from '../components/motion'
 import { SmartLink } from '../components/Layout'
-import { heroSlides, stats, capabilities, industries, talent, vision, mission } from '../data/content'
+import { heroSlides, stats, talent, vision, mission } from '../data/content'
 import GlobalDelivery from './GlobalDelivery'
+import OnePartner from '../components/OnePartner'
+import Explorer from '../components/Explorer'
+import { Gains, Industries, Platforms, Government } from './HomeSections'
 
 const SLIDE_MS = 7000
 
@@ -97,62 +100,6 @@ function Intro() {
   )
 }
 
-function Capabilities() {
-  return (
-    <section className="bg-soft" id="capabilities">
-      <div className="container">
-        <Reveal className="sec-head">
-          <div><span className="eyebrow">What we do</span><h2>Capabilities that <span className="hl">move enterprises forward</span></h2></div>
-          <p>Strategic consulting combined with hands-on engineering execution — across the full enterprise technology landscape.</p>
-        </Reveal>
-        <div className="cards-3">
-          {capabilities.map((c, k) => (
-            <Reveal className="cap" key={c.title} delay={(k % 3) * 120}>
-              <span className="num">0{k + 1}</span>
-              <div className="ic"><Icon name={c.icon} size={30} /></div>
-              <h3>{c.title}</h3>
-              <p>{c.text}</p>
-              <Link to="/contact" className="link-arrow">Learn more <span className="arr">→</span></Link>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Industries() {
-  const sectors = [
-    { icon: 'car', title: 'Leading Enterprises', text: 'Modernizing core systems for enterprises, including a preferred-vendor relationship with Auto OEM clients.' },
-    { icon: 'building', title: 'Government Agencies', text: 'Preferred vendor for State Government programs and ITSAC staffing contracts in Texas.' },
-    { icon: 'chip', title: 'Technology Providers', text: 'Engineering capacity and cloud expertise that help technology companies deliver faster.' },
-  ]
-  const loop = [...industries, ...industries]
-  return (
-    <section className="industries on-dark" id="industries">
-      <div className="container">
-        <Reveal className="sec-head">
-          <div><span className="eyebrow">Who we serve</span><h2>Trusted by enterprises, <span className="hl">governments</span> and technology leaders</h2></div>
-          <p>We adapt delivery to each client’s scale, compliance needs and pace of change.</p>
-        </Reveal>
-        <div className="ind-grid">
-          {sectors.map((s, k) => (
-            <Reveal className="ind" key={s.title} delay={k * 120}>
-              <div className="ic"><Icon name={s.icon} size={36} stroke={1.5} /></div>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-              <Link to="/contact" className="link-arrow">Partner with us <span className="arr">→</span></Link>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-      <div className="marquee" aria-hidden="true">
-        <div className="track">{loop.map((t, k) => <span key={k}>{t}</span>)}</div>
-      </div>
-    </section>
-  )
-}
-
 function Talent() {
   return (
     <section id="talent">
@@ -197,10 +144,14 @@ export default function Home() {
     <>
       <Hero />
       <Stats />
-      <Intro />
-      <Capabilities />
+      <OnePartner />
+      <Explorer />
+      <Gains />
       <Industries />
+      <Platforms />
+      <Government />
       <Talent />
+      <Intro />
       <GlobalDelivery />
       <CtaBand />
     </>
